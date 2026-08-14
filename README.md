@@ -4,6 +4,10 @@ y1n-flow 委派面板的常驻插件(DeepSeek Harness 双面 Web 插件):在会�
 
 数据全部来自真实落盘值(每个 agent 会话日志里的 `request/header`,含 `y1n-reasoning` 之类插件在 `agent/request` 瀑布里注入/覆盖后的最终档位),不是配置推断 —— 因此能如实暴露「以为派了 max、实际跑在 high」这类偏差。
 
+## 样式
+
+![组件样式截图](pic.png)
+
 ## 结构
 
 | 文件 | 作用 |
