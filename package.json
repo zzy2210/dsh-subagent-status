@@ -1,0 +1,23 @@
+{
+  "name": "y1n-agent-roster",
+  "version": "1.0.0",
+  "private": true,
+  "description": "y1n-flow delegation roster: per-session agent model + reasoning-effort pill in the conversation header (host half serves /y1n-roster; browser half renders the pill and popover).",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "client": {
+      "platform": "web"
+    }
+  },
+  "license": "MIT"
+}
