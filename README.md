@@ -1,5 +1,7 @@
 # dsh-subagent-status
 
+[English](README.en.md) | 简体中文
+
 y1n-flow 委派面板的常驻插件(DeepSeek Harness 双面 Web 插件):在会话标题栏右上角显示一粒按钮,常显当前会话实际使用的**模型**与**推理思考档位**(reasoning effort),点击弹出当前会话的委派树 —— 父代理、当前会话、每个子代理的名称 · provider · 模型 · 思考档位 · 运行状态。打开某个子代理会话时,按钮直接显示该子代理自己的信息。
 
 数据全部来自真实落盘值(每个 agent 会话日志里的 `request/header`,含 `y1n-reasoning` 之类插件在 `agent/request` 瀑布里注入/覆盖后的最终档位),不是配置推断 —— 因此能如实暴露「以为派了 max、实际跑在 high」这类偏差。
