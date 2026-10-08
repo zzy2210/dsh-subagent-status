@@ -50,3 +50,5 @@ The package needs to live in the Web profile's node_modules and be attached to t
 - The route uses the dedicated path `/y1n-roster` (avoiding the occupied `/api` and `/plugins` prefixes): a same-origin GET that does not go through the API gateway.
 - The panel follows the currently open session and can enumerate the subagent tree of any session (including sessions from other workspaces).
 - Effort badge colors: `max` red, `high` orange, `medium` amber, `low` green, unset gray; status dots: blue pulse = running, green = live and idle, gray = settled.
+
+- Descendant trees are cached for 30 seconds and concurrent queries for the same session share one scan. New children may take up to 30 seconds to appear; existing agents' live status is read on each request.
