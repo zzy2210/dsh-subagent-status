@@ -15,7 +15,7 @@ All data comes from real persisted values (each agent session log's `request/hea
 | File | Role |
 | --- | --- |
 | `lib/index.js` | Host half: injects `webServer`/`agents`/`subagents`, registers `GET /y1n-roster?rootId=<sessionId>`, returns `{ root, parent?, agents[] }`. Live agents are read from `session.requestHeader()`; suspended/settled cold sessions read the last persisted `request/header` via `sessionPersistence` (cached). |
-| `lib/client.js` | Browser half (`dsh.client` module): registers the pill + popover in the `conversation.session.header.utilities` slot, refreshing via `fetch('/y1n-roster')` every 2 seconds. |
+| `lib/client.js` | Browser half (`dsh.client` module): registers the pill + popover in the `conversation.session.header.utilities` slot, fetching once initially, then refreshing only while the popover is open and the page is visible, 2 seconds after the previous request completes. |
 | `package.json` | Dual-face declaration: `main` (Host), `exports["./client"]` (browser), `dsh.client.platform: "web"`. |
 
 ## Installation

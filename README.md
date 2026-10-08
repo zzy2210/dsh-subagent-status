@@ -15,7 +15,7 @@ y1n-flow 委派面板的常驻插件(DeepSeek Harness 双面 Web 插件):在会�
 | 文件 | 作用 |
 | --- | --- |
 | `lib/index.js` | Host 半部:注入 `webServer`/`agents`/`subagents`,注册 `GET /y1n-roster?rootId=<sessionId>`,返回 `{ root, parent?, agents[] }`。活体 agent 读 `session.requestHeader()`;已挂起/已结束的冷会话读 `sessionPersistence` 里最后一次落盘的 `request/header`(带缓存)。 |
-| `lib/client.js` | 浏览器半部(`dsh.client` 模块):在 `conversation.session.header.utilities` 槽位注册按钮 + 弹层,每 2 秒 `fetch('/y1n-roster')` 刷新。 |
+| `lib/client.js` | 浏览器半部(`dsh.client` 模块):在 `conversation.session.header.utilities` 槽位注册按钮 + 弹层,首次读取一次；仅在面板展开且网页可见时刷新，上一次请求完成后等待 2 秒，不叠加请求。 |
 | `package.json` | 双面声明:`main`(Host)、`exports["./client"]`(浏览器)、`dsh.client.platform: "web"`。 |
 
 ## 安装
